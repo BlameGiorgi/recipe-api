@@ -1,4 +1,4 @@
-const Category = require('./models/Category')
+const Category = require('../models/Category')
 
 const createCategory = async (req, res) => {
     try {
@@ -28,4 +28,45 @@ const getCategoryById = async (req, res) => {
     } catch (error) {
         res.status(404).json({message: error.message})
     }
+}
+
+const updateCategory = async (id) => {
+    try {
+        const updatedCategory = await Category.findByIdAndUpdate(
+            id,
+            { name: 'ახალი კატეგორია' },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!updatedCategory) {
+            console.log('კატეგორია ვერ მოიძებნა');
+            return;
+        }
+
+        console.log('✅ განახლდა:', updatedCategory);
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+const deleteCategoryById = async (id) => {
+    const deletedCategory = await Category.findByIdAndDelete(id);
+
+    if (!deletedCategory) {
+        console.log('მომხმარებელი ვერ მოიძებნა');
+        return null;
+    }
+
+    console.log('✅ წაიშალა:', deletedCategory.name);
+    return deletedCategory;
+};
+module.exports = {
+    createCategory,
+    getAllCategory,
+    getCategoryById,
+    updateCategory,
+    deleteCategoryById
 }

@@ -6,6 +6,8 @@ var logger = require('morgan');
 const connectDB = require('./db');
 
 var indexRouter = require('./routes/index');
+var categoryRouter = require('./routes/categoryRoutes');
+var recipeRouter = require('./routes/recipeRoutes');
 
 var app = express();
 connectDB();
@@ -17,5 +19,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+app.use('/categories', categoryRouter);
+app.use('/recipes', recipeRouter);
 
 module.exports = app;

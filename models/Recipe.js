@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const string_decoder = require("node:string_decoder");
 
-const ingredientsSchema = new mongoose.schema({
+const ingredientsSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true
@@ -31,7 +31,8 @@ const RecipeSchema = new mongoose.Schema({
         default: 4
     },
     difficulty: {
-        enum: 'easy','medium':'hard'
+        type: String,
+        enum: ['easy', 'medium', 'hard']
     },
     isVegetarian:{
         type: Boolean,
@@ -60,3 +61,5 @@ recipeSchema.pre('save', async function (next) {
 
 
 });
+const Recipes = mongoose.model('Recipe', RecipeSchema);
+module.exports = Recipes;

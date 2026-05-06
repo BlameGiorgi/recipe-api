@@ -31,3 +31,5 @@ categorySchema.pre('save',  async function (next) {
 
 
 });
+const Category = mongoose.model('Category', CategorySchema); module.exports = Category;
+
